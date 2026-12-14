@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>러시아어 타자연습 친구 초대</title>
+<meta name="description" content="친구가 초대했습니다. 이 링크로 설치하면 환영 선물을 받습니다. A friend invited you to Russian Typing.">
+<!-- 메신저 미리보기(카카오톡, LINE, WhatsApp, 텔레그램, 페이스북). 수집기는 스크립트를 돌리지 않으므로 글은 고정이다. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="러시아어 타자연습 Russian Typing">
+<meta property="og:url" content="https://ahttoh.github.io/koru-privacy/invite.html">
+<meta property="og:title" content="러시아어 타자연습 친구 초대 | Russian Typing">
+<meta property="og:description" content="친구가 초대했습니다. 이 링크로 설치하면 환영 선물을 받습니다. A friend invited you. Install from this link to get a welcome gift.">
+<meta property="og:image" content="https://ahttoh.github.io/koru-privacy/og-invite.jpg">
+<meta property="og:image:secure_url" content="https://ahttoh.github.io/koru-privacy/og-invite.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="러시아어 타자연습">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="러시아어 타자연습 친구 초대 | Russian Typing">
+<meta name="twitter:image" content="https://ahttoh.github.io/koru-privacy/og-invite.jpg">
+<!--
+  친구 초대 링크 페이지(2026-12-14). 총 든 햄스터 gun-hamster-privacy/invite.html 과 같은 구조.
+  앱이 "invite.html?c=코드" 로 공유한다. 스토어 버튼을 누르면 이 링크를 클립보드에 복사한 뒤 스토어로 보낸다
+  (설치 뒤 앱이 처음 켤 때 클립보드에서 코드를 읽는다). Google Play 주소에는 설치 출처 koru_invite=코드 를 싣는다
+  (앱이 Install Referrer 로 읽는다). 코드 모양은 새 앱 구현 때 이 정규식과 맞춘다.
+  App Store 는 아직 승인 전이라 STORES.apple 이 비어 있다. 승인 뒤 https://apps.apple.com/app/id6790213765 를 넣는다.
+-->
+<style>
+  :root { --ink: #1A1C20; --muted: #5A606B; --line: #E2E6EC; --play: #1F9D55; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 -apple-system, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
+  main { word-break: keep-all; max-width: 460px; margin: 0 auto; padding: 40px 20px 48px; text-align: center; }
+  img.icon { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 4px 14px rgba(26, 28, 32, .14); }
+  h1 { font-size: 26px; margin: 18px 0 6px; }
+  p { margin: 0 0 8px; color: var(--muted); }
+  .code { display: inline-block; margin: 14px 0 22px; padding: 8px 18px; border-radius: 12px; border: 1px solid var(--line); font-weight: 700; font-size: 18px; }
+  .code b { font-size: 24px; letter-spacing: 3px; margin-left: 6px; }
+  a.store { display: block; margin: 0 0 12px; padding: 16px; border-radius: 14px; color: #fff; font-weight: 800; font-size: 18px; text-decoration: none; }
+  a.apple { background: #111; } a.google { background: var(--play); }
+  .note { font-size: 14px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="app-icon.png" alt="">
+  <h1 id="title"></h1>
+  <p id="lead"></p>
+  <div class="code" id="code" hidden></div>
+  <div id="stores"></div>
+  <p class="note" id="soon"></p>
+  <p class="note" id="note"></p>
+</main>
+<script>
+(function () {
+  var STORES = {
+    apple: "",
+    google: "https://play.google.com/store/apps/details?id=com.koru.keyboard"
+  };
+  var TEXT = {
+    ko: { title: "러시아어 타자연습", lead: "친구가 초대했습니다. 이 링크로 설치하면 환영 선물을 받습니다.", code: "초대 코드",
+          apple: "App Store 에서 받기", google: "Google Play 에서 받기",
+          soon: "App Store 버전은 준비 중입니다.",
+          note: "설치한 뒤 앱을 켜면 선물이 들어옵니다. 들어오지 않으면 친구 초대 화면에서 위 코드를 넣어 주세요." },
+    en: { title: "Russian Typing", lead: "A friend invited you. Install from this link to get a welcome gift.", code: "Invite code",
+          apple: "Get it on the App Store", google: "Get it on Google Play",
+          soon: "The App Store version is coming soon.",
+          note: "Open the app after installing and the gift arrives. If it doesn't, enter the code above on the Invite friends screen." }
+  };
+  var lang = (navigator.language || "en").toLowerCase();
+  var t = lang.indexOf("ko") === 0 ? TEXT.ko : TEXT.en;
+  document.documentElement.lang = t === TEXT.ko ? "ko" : "en";
+  document.title = t.title;
+
+  var m = /[?&]c=([A-HJ-NP-Z2-9]{6})(?:&|$)/.exec(location.search);
+  var code = m ? m[1] : null;
+  var link = code ? location.origin + location.pathname + "?c=" + code : null;
+
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("lead").textContent = t.lead;
+  document.getElementById("note").textContent = code ? t.note : "";
+  if (code) {
+    var c = document.getElementById("code");
+    c.textContent = t.code;
+    var b = document.createElement("b");
+    b.textContent = code;
+    c.appendChild(b);
+    c.hidden = false;
+  }
+
+  var ua = navigator.userAgent;
+  var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var android = /Android/.test(ua);
+  var order = (ios ? ["apple"] : android ? ["google"] : ["apple", "google"]).filter(function (s) { return STORES[s]; });
+  if ((ios || !android) && !STORES.apple) document.getElementById("soon").textContent = t.soon;
+
+  function target(store) {
+    if (store === "google" && code) return STORES.google + "&referrer=" + encodeURIComponent("koru_invite=" + code);
+    return STORES[store];
+  }
+
+  function go(store, e) {
+    e.preventDefault();
+    var url = target(store);
+    var leave = function () { location.href = url; };
+    if (!link || !navigator.clipboard) { leave(); return; }
+    var done = false;
+    var once = function () { if (!done) { done = true; leave(); } };
+    navigator.clipboard.writeText(link).then(once, once);
+    setTimeout(once, 800);
+  }
+
+  var box = document.getElementById("stores");
+  order.forEach(function (store) {
+    var a = document.createElement("a");
+    a.className = "store " + store;
+    a.href = target(store);
+    a.textContent = t[store];
+    a.addEventListener("click", function (e) { go(store, e); });
+    box.appendChild(a);
+  });
+})();
+</script>
+</body>
+</html>
